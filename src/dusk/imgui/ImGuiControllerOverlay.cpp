@@ -1,5 +1,6 @@
 #include "ImGuiConsole.hpp"
 
+#include "dusk/gyro.h"
 #include "dusk/settings.h"
 
 #include "m_Do/m_Do_controller_pad.h"
@@ -265,7 +266,10 @@ namespace dusk {
             {
                 ImGui::Separator();
                 {
-                    ImGui::TextUnformatted("Gyro");
+                    f32 gyro[3] = {0.f, 0.f, 0.f};
+                    const bool has_gyro = dusk::gyro::readRawGyro(gyro);
+
+                    ImGui::Text("Gyro (%s)", dusk::gyro::activeSourceLabel());
 
                     constexpr float kBarScale = 4.0f;
                     auto bar = [kBarScale](const char* label, float v) {
@@ -276,13 +280,10 @@ namespace dusk {
                         ImGui::ProgressBar(t, ImVec2(-1, 0), overlay);
                     };
 
-                    if (PADSetSensorEnabled(PAD_1, PAD_SENSOR_GYRO, TRUE) == TRUE) {
-                        f32 gyro[3];
-                        if (PADGetSensorData(PAD_1, PAD_SENSOR_GYRO, gyro, 3) == TRUE) {
-                            bar("X", gyro[0]);
-                            bar("Y", gyro[1]);
-                            bar("Z", gyro[2]);
-                        }
+                    if (has_gyro) {
+                        bar("X", gyro[0]);
+                        bar("Y", gyro[1]);
+                        bar("Z", gyro[2]);
                     } else {
                         bar("X", 0.f);
                         bar("Y", 0.f);

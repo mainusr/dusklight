@@ -8,6 +8,9 @@ bool queryGyroAimContext();
 void rollgoalTick(bool play_active, s16 camera_yaw);
 void rollgoalTableOffset(s16& out_ax, s16& out_az);
 
+bool readRawGyro(f32 out_gyro[3]);
+const char* activeSourceLabel();
+
 extern bool s_sensor_keep_alive;
 bool get_sensor_keep_alive();
 void set_sensor_keep_alive(bool value);

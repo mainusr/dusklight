@@ -1058,6 +1058,12 @@ SettingsWindow::SettingsWindow(bool prelaunch) : mPrelaunch(prelaunch) {
             "Invert vertical gyro aiming.", [] { return !gyro_enabled(); });
         addOption("Invert Gyro Yaw", getSettings().game.gyroInvertYaw,
             "Invert horizontal gyro aiming.", [] { return !gyro_enabled(); });
+#if defined(__APPLE__) && TARGET_OS_IOS && !TARGET_OS_MACCATALYST
+        addOption("Use Device Gyro", getSettings().game.forceDeviceGyro,
+            "Always use the iPhone/iPad built-in gyro instead of controller motion. Useful for "
+            "USB-C handheld controllers that lack a real gyro.",
+            [] { return !gyro_enabled(); });
+#endif
 
         leftPane.add_section("Mouse");
         addOption("Mouse Aim", getSettings().game.enableMouseAim,
